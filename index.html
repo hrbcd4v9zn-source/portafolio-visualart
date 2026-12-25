@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portafolio Visual Art</title>
+<meta name="claude:search" content="Portafolio de una agencia de contenido para redes sociales: reels editados para centros médicos, psicología, inmobiliarias y restaurantes, diseños de marca y carruseles, y los tres paquetes mensuales con precio. Se ven los vídeos en marcos de móvil, se filtran por rubro y se abren a pantalla completa. Estilo de marca con fondo blanco cálido, azul intenso y acentos naranjas. Es una web de presentación comercial o propuesta para clientes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F6F4EF;--ink:#2A1240;--blue:#2F5BFF;--or:#FF7A1A;--card:#fff;--soft:#ECE8DF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Gabarito,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:900}
+h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:12px}
+.lead{font-size:19px;max-width:60ch;margin:0 0 28px;opacity:.85}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:800 17px Gabarito,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.or{background:var(--or);color:#fff}.btn.wh{background:#fff;color:var(--blue)}.btn.bl{background:var(--blue);color:#fff}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff;padding:10px max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:20px}
+nav img{height:22px;width:auto}
+nav .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav .links a{text-decoration:none;font-weight:700;padding:10px 12px;border-radius:999px;white-space:nowrap}
+nav .links a:hover{background:rgba(255,255,255,.15)}
+nav .links a.cta{background:var(--or)}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 0% 0%,#FF7A1A 0%,rgba(255,122,26,0) 45%),var(--blue);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,72px);margin:14px 0 18px}
+.hero p{font-size:20px;max-width:34ch;margin:0 0 28px;opacity:.95}
+.tag{display:inline-block;background:rgba(255,255,255,.16);padding:6px 14px;border-radius:999px;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.phones{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,1.6vw,18px)}
+.ph{width:min(30%,210px);aspect-ratio:9/16;border-radius:26px;background:#111;border:6px solid #111;overflow:hidden;box-shadow:0 30px 50px -20px rgba(0,0,0,.55);position:relative}
+.ph:nth-child(2){width:min(36%,250px);transform:translateY(-18px)}
+.ph video{width:100%;height:100%;object-fit:cover;display:block}
+.ph span{position:absolute;left:8px;bottom:8px;right:8px;font-size:13px;font-weight:700;background:rgba(0,0,0,.55);padding:4px 8px;border-radius:10px}
+.nums{display:flex;flex-wrap:wrap;gap:28px;margin-top:34px}
+.nums b{display:block;font-size:38px;font-weight:900;line-height:1}
+.nums small{font-size:14px;opacity:.9}
+
+/* what */
+.what{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.what div{background:var(--card);border-radius:28px;padding:26px}
+.what i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;margin-bottom:14px}
+.what div:nth-child(2) i{background:var(--or)}
+.what h3{font-size:24px;margin-bottom:8px}
+.what p{margin:0;opacity:.8}
+
+/* reels */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 16px Gabarito,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.reel{border:0;padding:0;background:none;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.reel .f{aspect-ratio:9/16;border-radius:22px;overflow:hidden;position:relative;background:#222}
+.reel img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.reel:hover img{transform:scale(1.04)}
+.reel .f::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.play{position:absolute;z-index:1;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;transition:background .2s}
+.reel:hover .play{background:rgba(255,255,255,.32)}
+.play::before{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.more{display:flex;justify-content:center;margin-top:28px}
+.more[hidden]{display:none}
+.more button{min-height:50px;padding:0 26px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:800 17px Gabarito,sans-serif;cursor:pointer}
+.more button:hover{background:var(--ink);color:#fff}
+.reel .k{position:absolute;z-index:1;left:12px;bottom:12px;right:12px;color:#fff;font-weight:700;font-size:14px}
+.reel h3{font-size:19px;margin:12px 0 2px;font-weight:800}
+.reel p{margin:0;font-size:15px;opacity:.75}
+
+/* design */
+.design{background:var(--soft)}
+.scroller{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.scroller button{flex:none;scroll-snap-align:start;border:0;padding:0;background:#fff;border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:0 10px 30px -18px rgba(0,0,0,.4);height:min(92vw,380px)}
+.scroller .t{aspect-ratio:4/5}
+.scroller .n img{height:100%;width:100%;object-fit:contain;display:block}
+.scroller .tall{aspect-ratio:391/802}.scroller .wide{aspect-ratio:1346/499}
+.scroller .t img{height:100%;width:100%;object-fit:cover}
+.scroller .l{display:grid;place-items:center;padding:0 30px;aspect-ratio:4/5}
+.scroller .l img{height:auto;width:100%;max-height:80%;object-fit:contain}
+.nav2{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+.nav2 button{width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:20px;cursor:pointer}
+.credit{font-size:15px;opacity:.7;margin-top:8px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps div{border-top:4px solid var(--blue);padding-top:16px}
+.steps div:nth-child(3){border-color:var(--or)}
+.steps b{font-size:26px;font-weight:900;display:block;margin-bottom:6px}
+.steps p{margin:0;opacity:.8}
+
+/* packs */
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.pk{background:#fff;border-radius:30px;padding:28px;display:flex;flex-direction:column;border:3px solid transparent}
+.custom{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--blue);color:#fff;border-radius:30px;padding:clamp(24px,4vw,40px);margin-bottom:22px}
+.custom h3{font-size:clamp(28px,3.4vw,40px);margin:12px 0 10px}
+.custom p{margin:0;opacity:.95;max-width:56ch}
+.ctag{display:inline-block;background:var(--or);padding:6px 14px;border-radius:999px;font-weight:800;font-size:15px}
+.cside{background:rgba(255,255,255,.12);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.cside b{font-size:34px;font-weight:900;line-height:1}
+.cside small{opacity:.85;margin-bottom:12px}
+@media(max-width:860px){.custom{grid-template-columns:1fr}}
+.pk.star{border-color:var(--or);position:relative}
+.pk .badge{position:absolute;top:-16px;left:28px;background:var(--or);color:#fff;font-weight:800;padding:6px 14px;border-radius:999px;font-size:15px}
+.pk h3{font-size:28px}
+.pk .who{margin:6px 0 16px;opacity:.75}
+.pk .pr{font-size:44px;font-weight:900;line-height:1;color:var(--blue)}
+.pk.star .pr{color:var(--or)}
+.pk .pr small{font-size:16px;font-weight:500;color:var(--ink);opacity:.7}
+.pk .pz{font-weight:800;margin:12px 0 14px;font-size:19px}
+.pk ul{list-style:none;padding:0;margin:0 0 22px;flex:1}
+.pk li{padding:8px 0 8px 30px;border-top:1px solid var(--soft);position:relative}
+.pk li::before{content:"";position:absolute;left:2px;top:13px;width:16px;height:9px;border-left:3px solid var(--blue);border-bottom:3px solid var(--blue);transform:rotate(-45deg)}
+.pk.star li::before{border-color:var(--or)}
+.pk .plus{font-weight:800}
+.note{font-size:15px;opacity:.7;margin-top:16px}
+
+/* contact */
+.end{background:var(--ink);color:#fff;text-align:center}
+.end h2{font-size:clamp(34px,5vw,58px)}
+.end p{max-width:48ch;margin:0 auto 26px;opacity:.9}
+.end .row{justify-content:center}
+.end .ct{margin-top:24px;opacity:.8;font-size:16px}
+.end img{height:28px;width:auto;margin:40px auto 0;opacity:.9}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh}
+dialog::backdrop{background:rgba(10,6,20,.88)}
+.lb{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+.lb video{height:min(84vh,860px);aspect-ratio:9/16;max-width:94vw;border-radius:20px;background:#000}
+.lb img{max-height:86vh;max-width:94vw;border-radius:16px}
+.lb .cap{color:#fff;font-weight:700}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
+.btn.big{min-height:60px;font-size:20px;padding:0 32px}
+.x{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:24px;cursor:pointer}
+
+@media(max-width:860px){
+ .hero .in{grid-template-columns:1fr}
+ .what,.packs{grid-template-columns:1fr}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav .links a:not(.cta){display:none}
+}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.reel h3{font-size:16px}.reel p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reel img{transition:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+ <img src="d/word-white.png" alt="Visual Art">
+ <div class="links"><a href="#videos">Videos</a><a href="#diseno">Diseño</a><a href="#proceso">Cómo trabajamos</a><a href="#paquetes">Paquetes</a><a href="https://wa.link/ybs55n" class="cta">WhatsApp</a></div>
+</div></nav>
+
+<header class="hero band"><div class="in">
+ <div>
+  <span class="tag">Agencia de contenido · Lima</span>
+  <h1>Hacemos que tu negocio se vea profesional en redes</h1>
+  <p>Reels editados, diseños con identidad y una estrategia clara cada mes. Tú atiendes tu negocio; nosotros nos encargamos de tu contenido.</p>
+  <div class="row"><a class="btn or" href="#videos">Ver nuestros videos</a><a class="btn wh" href="https://wa.link/ybs55n">Escríbenos por WhatsApp</a></div>
+  <div class="nums">
+   <div><b>19</b><small>videos de muestra</small></div>
+   <div><b>4</b><small>rubros: salud, inmobiliaria, restaurantes y marcas</small></div>
+   <div><b>100%</b><small>contenido original, hecho a tu medida</small></div>
+  </div>
+ </div>
+ <div class="phones">
+  <div class="ph"><video src="v/dz-fisio.mp4" poster="v/dz-fisio.jpg" muted loop playsinline autoplay preload="metadata"></video><span>Centro médico</span></div>
+  <div class="ph"><video src="v/r-chicharron.mp4" poster="v/r-chicharron.jpg" muted loop playsinline autoplay preload="metadata"></video><span>Restaurante</span></div>
+  <div class="ph"><video src="v/i-miami.mp4" poster="v/i-miami.jpg" muted loop playsinline autoplay preload="metadata"></video><span>Inmobiliaria</span></div>
+ </div>
+</div></header>
+
+<section class="band"><div class="in">
+ <h2>Qué hacemos por tu marca</h2>
+ <p class="lead">Todo lo que necesitas para publicar con constancia y verte como una marca seria.</p>
+ <div class="what">
+  <div><i>▶</i><h3>Reels que enganchan</h3><p>Edición con subtítulos, animaciones y transiciones actuales. Ganchos pensados para que la gente se quede hasta el final.</p></div>
+  <div><i>✦</i><h3>Diseño con identidad</h3><p>Posts, carruseles, historias y logotipos con una línea gráfica coherente que hace reconocible tu marca.</p></div>
+  <div><i>↗</i><h3>Estrategia y medición</h3><p>Diagnóstico, pilares de contenido, calendario y un reporte mensual para saber qué funciona y mejorar.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="videos" style="padding-top:0"><div class="in">
+ <h2>Videos que hemos hecho</h2>
+ <p class="lead">Toca cualquier video para verlo con sonido. Filtra por el rubro de tu negocio.</p>
+ <div class="chips" id="chips"></div>
+ <div class="grid" id="grid"></div>
+ <div class="more" id="more"><button id="morebtn">Ver más videos</button></div>
+</div></section>
+
+<section class="band design" id="diseno"><div class="in">
+ <h2>Diseño gráfico</h2>
+ <p class="lead">Ordenado por estilo: primero piezas corporativas, luego diseño editorial (revistas) y al final piezas para talleres creativos. Así ves cómo adaptamos el estilo gráfico a cada tipo de negocio. Diseños de <b>Anny Ortiz</b>, nuestra diseñadora gráfica en artes publicitarias.</p>
+ <div class="scroller" id="sc"></div>
+ <div class="nav2"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button></div>
+</div></section>
+
+<section class="band" id="proceso"><div class="in">
+ <h2>Cómo trabajamos</h2>
+ <p class="lead">Un proceso simple que se repite cada mes. Todo queda organizado en un tablero que puedes revisar.</p>
+ <div class="steps">
+  <div><b>1. Entender</b><p>Conocemos tu negocio, tu público y a tu competencia.</p></div>
+  <div><b>2. Planear</b><p>Definimos los temas, el calendario y el objetivo de cada pieza.</p></div>
+  <div><b>3. Crear</b><p>Grabamos, editamos y diseñamos. Tú apruebas antes de publicar.</p></div>
+  <div><b>4. Aprender</b><p>Medimos los resultados y ajustamos el siguiente mes.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="paquetes" style="background:#fff8f1"><div class="in">
+ <h2>Paquetes mensuales</h2>
+ <p class="lead">Elige un paquete o arma uno a tu medida.</p>
+ <div class="custom">
+  <div><span class="ctag">Plan a tu medida</span><h3>Personaliza tu plan</h3><p>¿Quieres empezar con algo más pequeño o probar primero cómo trabajamos? Armamos un plan con la cantidad de videos y diseños que necesites, según tu presupuesto. Cuando veas resultados, pasas a un paquete más completo.</p></div>
+  <div class="cside"><b>Precio a tratar</b><small>según lo que elijas</small><a class="btn or" href="https://wa.link/ybs55n">Armar mi plan</a></div>
+ </div>
+ <div class="packs">
+  <div class="pk">
+   <h3>Presencia</h3><p class="who">Para verte profesional y constante.</p>
+   <div class="pr">S/ 1,500 <small>al mes</small></div>
+   <div class="pz">12 piezas al mes</div>
+   <ul><li>Diagnóstico de tu marca</li><li>Estrategia base y pilares de contenido</li><li>Reels editados y diseños para redes</li><li>Calendario de publicación</li><li>Revisión y aprobación antes de publicar</li><li>Reporte mensual básico</li></ul>
+   <a class="btn or" href="https://wa.link/ybs55n">Quiero empezar</a>
+  </div>
+  <div class="pk">
+   <h3>Crecimiento</h3><p class="who">Para aprender qué funciona y crecer.</p>
+   <div class="pr">S/ 2,400 <small>al mes</small></div>
+   <div class="pz">15 piezas + 8 a 10 historias</div>
+   <ul><li class="plus">Todo lo de Presencia, más:</li><li>Investigación de tu público</li><li>Mensajes para cada tipo de cliente</li><li>Mínimo 3 pruebas de contenido al mes</li><li>Mejoras mensuales según resultados</li><li>Reporte con indicadores</li></ul>
+   <a class="btn bl" href="https://wa.link/ybs55n">Me interesa</a>
+  </div>
+  <div class="pk">
+   <h3>Posicionamiento + Conversión</h3><p class="who">Para convertir seguidores en clientes.</p>
+   <div class="pr">S/ 3,500 <small>al mes</small></div>
+   <div class="pz">18 piezas + 12 a 15 historias</div>
+   <ul><li class="plus">Todo lo de Crecimiento, más:</li><li>Atendemos tus mensajes y filtramos interesados</li><li>Lista de clientes potenciales compartida</li><li>Mejoras en tu perfil y llamadas a la acción</li><li>Reporte comercial mensual</li></ul>
+   <a class="btn bl" href="https://wa.link/ybs55n">Me interesa</a>
+  </div>
+ </div>
+ <p class="note">Precios en soles, por mes. Los detalles se acuerdan en la propuesta.</p>
+</div></section>
+
+<section class="band end" id="contacto"><div class="in">
+ <h2>¿Hablamos de tu marca?</h2>
+ <p>Te preparamos una propuesta con ideas de contenido para tu negocio, sin compromiso.</p>
+ <div class="row"><a class="btn or big" href="https://wa.link/ybs55n">Escríbenos por WhatsApp</a></div>
+ <img src="d/word-white.png" alt="Visual Art · Crecemos y conectamos contigo">
+ <p class="ct">Crecemos y conectamos contigo</p>
+</div></section>
+
+<dialog id="dlg"><button class="x" id="x" aria-label="Cerrar">×</button><div class="lb" id="lb"></div></dialog>
+<a class="wa" href="https://wa.link/ybs55n" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg></a>
+
+<script>
+{
+const R=[
+ ["dz-fisio","Diaza Centro Médico","Fisioterapia","Salud","Motion graphics"],
+ ["i-miami","Inmobiliaria","Proyecto Street Mall","Inmobiliaria","Presentación de proyecto"],
+ ["r-chicharron","Restaurante","Pan con chicharrón","Restaurantes","Video de producto"],
+ ["va-agencia","Visual Art","Reel de la agencia","Marcas","Marca propia"],
+ ["s-higado","Diaza Centro Médico","Hígado graso","Salud","Educativo con actores"],
+ ["i-eva","Inmobiliaria","Recorrido de departamento","Inmobiliaria","Tour de propiedad"],
+ ["dz-ruptura","Psicología · Diaza","Ruptura amorosa","Salud","Historia en escenas"],
+ ["i-ingles","Inmobiliaria","Video en inglés","Inmobiliaria","Bilingüe"],
+ ["va-original","Visual Art","Contenido original vs. copiado","Marcas","Antes y después de color"],
+ ["s-moverte","Diaza Centro Médico","Moverte sin dolor","Salud","Animación"],
+ ["i-comprar","Inmobiliaria","¿Comprar o alquilar?","Inmobiliaria","Animación educativa"],
+ ["dz-sketch","Diaza Centro Médico","Sketch: el chequeo","Salud","Humor"],
+ ["i-fama","Fama Corp","Oportunidad de inversión","Inmobiliaria","Tomas aéreas"],
+ ["s-pastillas","Diaza Centro Médico","Las pastillas no bastan","Salud","Especialista a cámara"],
+ ["va-antes","Visual Art","Antes y después","Marcas","Comparativa"],
+ ["i-sabias","Inmobiliaria","Antes de comprar una propiedad","Inmobiliaria","Consejos"],
+ ["s-rodilla","Diaza Centro Médico","Dolor de rodilla","Salud","Testimonio guiado"],
+ ["dz-ems","Diaza Centro Médico","Electroestimulación EMS","Salud","Servicio"],
+ ["va-creativa","Visual Art","La vida del creativo","Marcas","Humor"]
+];
+const CAT=[["Todos","Todos"],["Salud","Salud y bienestar"],["Inmobiliaria","Inmobiliaria"],["Restaurantes","Restaurantes"],["Marcas","Marcas y agencia"]];
+const D=[["logo-visualart.jpg","l","Corporativo · Isotipo Visual Art"],["c-01-tu-marca-imagen.jpg","t","Corporativo · Carrusel Visual Art"],["va-errores-ia.jpg","t","Corporativo · Carrusel Visual Art"],["c-02-estar-en-redes.jpg","t","Corporativo · Carrusel Visual Art"],["va-no-solo.jpg","t","Corporativo · Carrusel Visual Art"],["c-04-trabajemos-juntos.jpg","t","Corporativo · Carrusel Visual Art"],["ceti-mikrotik.jpg","t","Corporativo · Post CETI"],["ceti-php.jpg","t","Corporativo · Post CETI"],["ceti-cisco.jpg","t","Corporativo · Post CETI"],["bekas-historia.jpg","n tall","Corporativo · Historia Bekas"],["edit-raices1.jpg","t","Revista Raíces · Portada"],["edit-raices2.jpg","t","Revista Raíces · Editorial"],["edit-moda.jpg","t","Revista · Moda con propósito"],["logo-crearte.jpg","l","Taller creativo · Logotipo CreArte Kids"],["crearte-banner.jpg","n wide","Taller creativo · Banner CreArte Kids"],["crearte-reto.jpg","t","Taller creativo · Post CreArte Kids"]];
+const $=i=>document.getElementById(i);
+const grid=$("grid"),chips=$("chips"),dlg=$("dlg"),lb=$("lb");
+let cur="Todos",lim=8;
+const draw=()=>{const L=R.filter(r=>cur==="Todos"||r[3]===cur);$("more").hidden=L.length<=lim;grid.innerHTML=L.slice(0,lim).map(r=>`<button class="reel" data-v="${r[0]}" data-c="${r[1]} · ${r[2]}"><div class="f"><img src="v/${r[0]}.jpg" alt="" loading="lazy"><span class="play"></span><span class="k">${r[1]}</span></div><h3>${r[2]}</h3><p>${r[4]}</p></button>`).join("");
+ chips.innerHTML=CAT.map(c=>`<button data-k="${c[0]}" aria-pressed="${c[0]===cur}">${c[1]}</button>`).join("");};
+draw();
+chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.k;lim=8;draw();});
+$("morebtn").onclick=()=>{lim+=8;draw();};
+const open=html=>{lb.innerHTML=html;dlg.showModal();const v=lb.querySelector("video");if(v)v.play().catch(()=>{});};
+grid.addEventListener("click",e=>{const b=e.target.closest(".reel");if(!b)return;open(`<video src="v/${b.dataset.v}.mp4" poster="v/${b.dataset.v}.jpg" controls playsinline></video><div class="cap">${b.dataset.c}</div>`);});
+const sc=$("sc");
+sc.innerHTML=D.map(d=>`<button class="${d[1]}" data-i="${d[0]}" data-c="${d[2]}" aria-label="${d[2]}"><img src="d/${d[0]}" alt="${d[2]}" loading="lazy"></button>`).join("");
+sc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;open(`<img src="d/${b.dataset.i}" alt=""><div class="cap">${b.dataset.c}</div>`);});
+const step=d=>sc.scrollBy({left:d*sc.clientWidth*.8,behavior:"smooth"});
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+sc.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);});
+const close=()=>{dlg.close();};
+$("x").onclick=close;
+dlg.addEventListener("click",e=>{if(e.target===dlg)close();});
+dlg.addEventListener("close",()=>{lb.innerHTML="";});
+}
+</script>
+</body>
+</html>
